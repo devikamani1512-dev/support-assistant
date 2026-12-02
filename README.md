@@ -1,5 +1,10 @@
 # ShopEase Customer Support Assistant
 
+**Live demo:** https://support-assistant-s83z.onrender.com/app
+**API docs:** https://support-assistant-s83z.onrender.com/docs
+
+> Note: Hosted on a free plan, so the first request may take 30-60 seconds to wake up, and saved data can reset when the service restarts.
+
 RAG-based support chatbot with user auth and per-user chat history.
 
 ## Features
