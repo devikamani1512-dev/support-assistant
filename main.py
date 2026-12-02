@@ -9,6 +9,8 @@ from rag import ask
 from fastapi.responses import FileResponse
 
 models.Base.metadata.create_all(bind=engine)
+from rag import ingest_docs
+ingest_docs()
 
 app = FastAPI(title="Customer Support Assistant")
 
