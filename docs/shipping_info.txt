@@ -1,0 +1,7 @@
+ShopEase Shipping Information
+
+Standard delivery takes 4 to 6 working days.
+Express delivery takes 1 to 2 working days and costs Rs 99 extra.
+Orders above Rs 999 get free standard shipping.
+Tracking link is sent by email and SMS once the order is shipped.
+We currently deliver across India only.

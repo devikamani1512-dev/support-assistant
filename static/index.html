@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>ShopEase Support</title>
+<style>
+body{font-family:Arial;max-width:600px;margin:30px auto}
+#box{border:1px solid #ccc;height:350px;overflow-y:auto;padding:10px;margin:10px 0}
+.me{text-align:right;color:#0a58ca}
+small{color:#777}
+input{padding:8px}
+</style>
+</head>
+<body>
+<h2>ShopEase Support Assistant</h2>
+
+<div id="auth">
+  <input id="u" placeholder="username">
+  <input id="p" type="password" placeholder="password">
+  <button onclick="reg()">Register</button>
+  <button onclick="login()">Login</button>
+</div>
+
+<div id="chat" style="display:none">
+  <div id="box"></div>
+  <input id="q" placeholder="Ask a question" style="width:75%">
+  <button onclick="send()">Send</button>
+</div>
+
+<script>
+let token = "";
+const $ = id => document.getElementById(id);
+
+function add(cls, html) {
+  $("box").innerHTML += `<p class="${cls}">${html}</p>`;
+  $("box").scrollTop = 1e9;
+}
+
+async function reg() {
+  const r = await fetch("/register", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({username: $("u").value, password: $("p").value})
+  });
+  const d = await r.json();
+  alert(d.message || d.detail);
+}
+
+async function login() {
+  const r = await fetch("/login", {
+    method: "POST",
+    body: new URLSearchParams({username: $("u").value, password: $("p").value})
+  });
+  if (!r.ok) return alert("Wrong username or password");
+  token = (await r.json()).access_token;
+  $("auth").style.display = "none";
+  $("chat").style.display = "block";
+  const h = await (await fetch("/history", {headers: {Authorization: "Bearer " + token}})).json();
+  h.forEach(m => {
+    add("me", m.question);
+    add("bot", m.answer + "<br><small>Sources: " + m.sources + "</small>");
+  });
+}
+
+async function send() {
+  const q = $("q").value;
+  if (!q) return;
+  $("q").value = "";
+  add("me", q);
+  const r = await fetch("/chat", {
+    method: "POST",
+    headers: {"Content-Type": "application/json", Authorization: "Bearer " + token},
+    body: JSON.stringify({question: q})
+  });
+  const d = await r.json();
+  add("bot", d.answer + "<br><small>Sources: " + d.sources.join(", ") + "</small>");
+}
+</script>
+</body>
+</html>
